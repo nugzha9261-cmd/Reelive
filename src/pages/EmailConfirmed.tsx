@@ -15,6 +15,10 @@ const EmailConfirmed: React.FC = () => {
       if (cancelled) return;
       setStatus(ok ? 'confirmed' : 'error');
       if (ok) {
+        // Don't leave the browser signed in — this page only confirms the email.
+        setTimeout(() => {
+          void supabase.auth.signOut({ scope: 'local' });
+        }, 300);
         // Try to hand off to the installed iOS app automatically.
         window.location.href = APP_SCHEME_URL;
       }

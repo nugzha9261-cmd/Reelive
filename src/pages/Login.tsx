@@ -17,6 +17,7 @@ const Login: React.FC = () => {
   const { toast } = useToast();
   const [searchParams] = useSearchParams();
   const justConfirmed = searchParams.get('confirmed') === '1';
+  const checkEmail = searchParams.get('checkEmail') === '1';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -53,6 +54,16 @@ const Login: React.FC = () => {
           <p className="text-xs text-muted-foreground mt-1">Sign in to start capturing your journey.</p>
         </div>
       )}
+
+      {checkEmail && !justConfirmed && (
+        <div className="mb-6 rounded-2xl bg-primary/10 border border-primary/20 px-4 py-3 text-center">
+          <p className="text-sm text-foreground font-medium">Confirm your email address</p>
+          <p className="text-xs text-muted-foreground mt-1">
+            We sent you a confirmation link. Tap it, then come back here to sign in.
+          </p>
+        </div>
+      )}
+
 
       {/* Form */}
       <form onSubmit={handleSubmit} className="space-y-6 flex-1">
