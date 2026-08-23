@@ -28,7 +28,7 @@ const journeyTypes = [
     label: 'Fitness', 
     description: 'Track your transformation',
     color: 'bg-chart-5/10 text-chart-5 border-chart-5/20',
-    activeColor: 'bg-chart-5 text-secondary-foreground border-chart-5',
+    activeColor: 'bg-chart-5 text-primary-foreground border-chart-5',
   },
   { 
     type: 'pregnancy' as JourneyType, 
@@ -171,7 +171,17 @@ const NewJourney: React.FC = () => {
             <Input
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder={selectedType === 'child' ? 'Emma' : 'My fitness journey'}
+              placeholder={
+                selectedType === 'child'
+                  ? 'Emma'
+                  : selectedType === 'weightloss'
+                  ? 'My fitness journey'
+                  : selectedType === 'pregnancy'
+                  ? 'My pregnancy journey'
+                  : selectedType === 'travel'
+                  ? 'My travel adventure'
+                  : 'My journey'
+              }
               className="h-12 rounded-xl"
             />
           </div>
