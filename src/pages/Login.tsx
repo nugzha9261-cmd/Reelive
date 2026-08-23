@@ -55,6 +55,16 @@ const Login: React.FC = () => {
         </div>
       )}
 
+      {checkEmail && !justConfirmed && (
+        <div className="mb-6 rounded-2xl bg-primary/10 border border-primary/20 px-4 py-3 text-center">
+          <p className="text-sm text-foreground font-medium">Confirm your email address</p>
+          <p className="text-xs text-muted-foreground mt-1">
+            We sent you a confirmation link. Tap it, then come back here to sign in.
+          </p>
+        </div>
+      )}
+
+
       {/* Form */}
       <form onSubmit={handleSubmit} className="space-y-6 flex-1">
         <div className="space-y-2">
