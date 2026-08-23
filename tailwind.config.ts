@@ -39,6 +39,12 @@ export default {
   				DEFAULT: 'hsl(var(--accent))',
   				foreground: 'hsl(var(--accent-foreground))'
   			},
+  			'chart-1': 'hsl(var(--chart-1))',
+  			'chart-2': 'hsl(var(--chart-2))',
+  			'chart-3': 'hsl(var(--chart-3))',
+  			'chart-3-foreground': 'hsl(var(--accent))',
+  			'chart-4': 'hsl(var(--chart-4))',
+  			'chart-5': 'hsl(var(--chart-5))',
   			popover: {
   				DEFAULT: 'hsl(var(--popover))',
   				foreground: 'hsl(var(--popover-foreground))'
