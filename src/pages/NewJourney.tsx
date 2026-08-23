@@ -171,7 +171,17 @@ const NewJourney: React.FC = () => {
             <Input
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder={selectedType === 'child' ? 'Emma' : 'My fitness journey'}
+              placeholder={
+                selectedType === 'child'
+                  ? 'Emma'
+                  : selectedType === 'weightloss'
+                  ? 'My fitness journey'
+                  : selectedType === 'pregnancy'
+                  ? 'My pregnancy journey'
+                  : selectedType === 'travel'
+                  ? 'My travel adventure'
+                  : 'My journey'
+              }
               className="h-12 rounded-xl"
             />
           </div>
