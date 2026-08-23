@@ -54,10 +54,10 @@ const Signup: React.FC = () => {
       setLoading(false);
     } else {
       toast({
-        title: 'Account created!',
-        description: 'Welcome to REELIVE. Start capturing your journey.',
+        title: 'Confirm your email address',
+        description: `We sent a confirmation link to ${email}. Confirm it, then sign in.`,
       });
-      navigate('/paywall', { state: { fromSignup: true } });
+      navigate('/login?checkEmail=1');
     }
   };
 

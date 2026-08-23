@@ -17,6 +17,7 @@ const Login: React.FC = () => {
   const { toast } = useToast();
   const [searchParams] = useSearchParams();
   const justConfirmed = searchParams.get('confirmed') === '1';
+  const checkEmail = searchParams.get('checkEmail') === '1';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
