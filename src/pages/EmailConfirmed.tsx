@@ -19,8 +19,6 @@ const EmailConfirmed: React.FC = () => {
         setTimeout(() => {
           void supabase.auth.signOut({ scope: 'local' });
         }, 300);
-        // Try to hand off to the installed iOS app automatically.
-        window.location.href = APP_SCHEME_URL;
       }
     };
 

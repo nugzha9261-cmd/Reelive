@@ -12,10 +12,9 @@ interface AuthContextType {
   signOut: () => Promise<void>;
 }
 
-// Emails must point at a real https URL: on native the origin is capacitor://localhost
-const AUTH_REDIRECT_BASE = window.location.origin.startsWith('http')
-  ? window.location.origin
-  : 'https://lifeshots.app';
+// Keep auth emails on one stable, public HTTPS callback. Preview, native, and
+// localhost origins can be temporary or unavailable when the recipient taps it.
+const AUTH_REDIRECT_BASE = 'https://lifeshots.app';
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 

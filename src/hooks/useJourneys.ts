@@ -70,7 +70,7 @@ export const useJourneys = () => {
   const updateJourney = async (journeyId: string, updates: { photo?: string; name?: string; description?: string }) => {
     if (!user) return false;
 
-    const dbUpdates: Record<string, any> = {};
+    const dbUpdates: { photo?: string; name?: string; description?: string } = {};
     if (updates.photo !== undefined) dbUpdates.photo = updates.photo;
     if (updates.name !== undefined) dbUpdates.name = updates.name;
     if (updates.description !== undefined) dbUpdates.description = updates.description;
