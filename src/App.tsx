@@ -8,6 +8,7 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import { NotificationScheduler } from "@/components/notifications/NotificationScheduler";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import DeepLinkHandler from "@/components/DeepLinkHandler";
+import RouteErrorBoundary from "@/components/RouteErrorBoundary";
 import { Loader2 } from "lucide-react";
 
 // Lazy load all pages
@@ -58,6 +59,7 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <DeepLinkHandler />
+          <RouteErrorBoundary>
           <Suspense fallback={<PageLoader />}>
             <Routes>
               {/* Public routes */}
@@ -127,6 +129,7 @@ const App = () => (
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
+          </RouteErrorBoundary>
         </BrowserRouter>
       </TooltipProvider>
     </AuthProvider>
