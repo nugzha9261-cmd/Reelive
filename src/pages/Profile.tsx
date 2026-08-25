@@ -86,7 +86,10 @@ const Profile: React.FC = () => {
   const [restoring, setRestoring] = React.useState(false);
   const [deleteOpen, setDeleteOpen] = React.useState(false);
   const [deleting, setDeleting] = React.useState(false);
+  const [signOutOpen, setSignOutOpen] = React.useState(false);
+  const [signingOut, setSigningOut] = React.useState(false);
   const { journeyCount, compilationCount } = useFreeTierLimits();
+
 
   const handleDailyToggle = (checked: boolean) => {
     setDailyReminder(checked);
@@ -100,9 +103,16 @@ const Profile: React.FC = () => {
   const navigate = useNavigate();
 
   const handleSignOut = async () => {
-    await signOut();
-    navigate('/login');
+    setSigningOut(true);
+    try {
+      await signOut();
+      navigate('/login');
+    } finally {
+      setSigningOut(false);
+      setSignOutOpen(false);
+    }
   };
+
 
   const handleRestore = async () => {
     if (!isNativePurchasesPlatform()) {
@@ -257,9 +267,10 @@ const Profile: React.FC = () => {
               <SettingItem
                 icon={LogOut}
                 label="Sign out"
-                onClick={handleSignOut}
+                onClick={() => setSignOutOpen(true)}
                 danger
               />
+
               <SettingItem
                 icon={Trash2}
                 label="Delete account"
@@ -272,6 +283,30 @@ const Profile: React.FC = () => {
         </div>
       </MobileLayout>
       <BottomNav />
+
+      <AlertDialog open={signOutOpen} onOpenChange={setSignOutOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Sign out?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Are you sure you want to log out of REELIVE?
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={signingOut}>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={(e) => {
+                e.preventDefault();
+                void handleSignOut();
+              }}
+              disabled={signingOut}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            >
+              {signingOut ? 'Signing out…' : 'Sign out'}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <AlertDialog open={deleteOpen} onOpenChange={setDeleteOpen}>
         <AlertDialogContent>
@@ -298,6 +333,7 @@ const Profile: React.FC = () => {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
     </>
   );
 };
