@@ -59,6 +59,7 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <DeepLinkHandler />
+          <RouteErrorBoundary>
           <Suspense fallback={<PageLoader />}>
             <Routes>
               {/* Public routes */}
