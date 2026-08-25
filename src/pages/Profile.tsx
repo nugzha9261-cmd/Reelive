@@ -267,9 +267,10 @@ const Profile: React.FC = () => {
               <SettingItem
                 icon={LogOut}
                 label="Sign out"
-                onClick={handleSignOut}
+                onClick={() => setSignOutOpen(true)}
                 danger
               />
+
               <SettingItem
                 icon={Trash2}
                 label="Delete account"
