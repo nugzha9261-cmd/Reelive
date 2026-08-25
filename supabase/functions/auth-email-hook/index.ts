@@ -15,7 +15,7 @@ const corsHeaders = {
 }
 
 // Configuration
-const SITE_NAME = "Life Shots"
+const SITE_NAME = "REELIVE"
 const SENDER_DOMAIN = "notify.lifeshots.app"
 const ROOT_DOMAIN = "lifeshots.app"
 const FROM_DOMAIN = "lifeshots.app"
