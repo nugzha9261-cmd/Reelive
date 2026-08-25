@@ -103,9 +103,16 @@ const Profile: React.FC = () => {
   const navigate = useNavigate();
 
   const handleSignOut = async () => {
-    await signOut();
-    navigate('/login');
+    setSigningOut(true);
+    try {
+      await signOut();
+      navigate('/login');
+    } finally {
+      setSigningOut(false);
+      setSignOutOpen(false);
+    }
   };
+
 
   const handleRestore = async () => {
     if (!isNativePurchasesPlatform()) {
