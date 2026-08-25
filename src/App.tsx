@@ -10,6 +10,7 @@ import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import DeepLinkHandler from "@/components/DeepLinkHandler";
 import RouteErrorBoundary from "@/components/RouteErrorBoundary";
 import { Loader2 } from "lucide-react";
+import Profile from "./pages/Profile";
 
 // Lazy load all pages
 const Onboarding = lazy(() => import("./pages/Onboarding"));
@@ -19,7 +20,6 @@ const Home = lazy(() => import("./pages/Home"));
 const JourneyDetail = lazy(() => import("./pages/JourneyDetail"));
 const Record = lazy(() => import("./pages/Record"));
 const NewJourney = lazy(() => import("./pages/NewJourney"));
-const Profile = lazy(() => import("./pages/Profile"));
 const Timeline = lazy(() => import("./pages/Timeline"));
 const Reels = lazy(() => import("./pages/Reels"));
 const Compile = lazy(() => import("./pages/Compile"));
