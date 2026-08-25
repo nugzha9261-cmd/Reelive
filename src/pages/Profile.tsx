@@ -86,7 +86,10 @@ const Profile: React.FC = () => {
   const [restoring, setRestoring] = React.useState(false);
   const [deleteOpen, setDeleteOpen] = React.useState(false);
   const [deleting, setDeleting] = React.useState(false);
+  const [signOutOpen, setSignOutOpen] = React.useState(false);
+  const [signingOut, setSigningOut] = React.useState(false);
   const { journeyCount, compilationCount } = useFreeTierLimits();
+
 
   const handleDailyToggle = (checked: boolean) => {
     setDailyReminder(checked);
