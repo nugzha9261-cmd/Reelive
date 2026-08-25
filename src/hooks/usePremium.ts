@@ -8,6 +8,13 @@ import {
   EntitlementSnapshot,
 } from '@/lib/revenuecat';
 
+let premiumHookInstance = 0;
+
+const createPremiumChannelId = () => {
+  premiumHookInstance += 1;
+  return premiumHookInstance;
+};
+
 export interface PremiumStatus {
   isPremium: boolean;
   lifetime: boolean;
@@ -26,6 +33,10 @@ export interface PremiumStatus {
  */
 export function usePremium(): PremiumStatus {
   const { user } = useAuth();
+  const channelId = useRef<number>();
+  if (channelId.current === undefined) {
+    channelId.current = createPremiumChannelId();
+  }
   const [dbState, setDbState] = useState({
     isPremium: false,
     lifetime: false,
@@ -112,7 +123,10 @@ export function usePremium(): PremiumStatus {
 
     // Realtime profile updates (webhook-driven)
     const channel = supabase
-      .channel(`profile-premium-${user.id}`)
+      // Profile can mount usePremium both directly and through
+      // useFreeTierLimits. Each hook needs its own topic because a realtime
+      // channel cannot accept another postgres_changes callback once subscribed.
+      .channel(`profile-premium-${user.id}-${channelId.current}`)
       .on(
         'postgres_changes',
         { event: 'UPDATE', schema: 'public', table: 'profiles', filter: `id=eq.${user.id}` },
