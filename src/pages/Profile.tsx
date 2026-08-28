@@ -137,7 +137,19 @@ const Profile: React.FC = () => {
     }
   };
 
+  const handleManageSubscription = async () => {
+    if (!isNativePurchasesPlatform()) {
+      toast.info('Open your Apple ID Subscriptions on your iPhone to manage or cancel.');
+      return;
+    }
+    const opened = await openSubscriptionManagement();
+    if (!opened) {
+      toast.error('Could not open subscription settings. Please go to iOS Settings > Apple ID > Subscriptions.');
+    }
+  };
+
   const handleDeleteAccount = async () => {
+
     setDeleting(true);
     try {
       const { error } = await supabase.functions.invoke('delete-account');
