@@ -73,7 +73,12 @@ const button = {
   color: '#ffffff',
   fontSize: '14px',
   borderRadius: '16px',
-  padding: '12px 20px',
+  padding: '14px 24px',
   textDecoration: 'none',
+  display: 'inline-block',
+  lineHeight: '100%',
+  textAlign: 'center' as const,
+  fontWeight: 'bold' as const,
+  msoPaddingAlt: '0px',
 }
 const footer = { fontSize: '12px', color: '#999999', margin: '30px 0 0' }

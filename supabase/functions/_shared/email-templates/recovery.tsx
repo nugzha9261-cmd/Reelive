@@ -9,6 +9,7 @@ import {
   Head,
   Heading,
   Html,
+  Link,
   Preview,
   Text,
 } from 'npm:@react-email/components@0.0.22'
@@ -35,6 +36,13 @@ export const RecoveryEmail = ({
         <Button style={button} href={confirmationUrl}>
           Reset Password
         </Button>
+        <Text style={fallback}>
+          Button not working? Copy and paste this link into your browser:
+          <br />
+          <Link href={confirmationUrl} style={fallbackLink}>
+            {confirmationUrl}
+          </Link>
+        </Text>
         <Text style={footer}>
           If you didn't request a password reset, you can safely ignore this
           email. Your password will not be changed.
@@ -65,7 +73,14 @@ const button = {
   color: '#ffffff',
   fontSize: '14px',
   borderRadius: '16px',
-  padding: '12px 20px',
+  padding: '14px 24px',
   textDecoration: 'none',
+  display: 'inline-block',
+  lineHeight: '100%',
+  textAlign: 'center' as const,
+  fontWeight: 'bold' as const,
+  msoPaddingAlt: '0px',
 }
 const footer = { fontSize: '12px', color: '#999999', margin: '30px 0 0' }
+const fallback = { fontSize: '12px', color: '#705848', lineHeight: '1.5', margin: '25px 0 0', wordBreak: 'break-all' as const }
+const fallbackLink = { color: '#E87C40', textDecoration: 'underline' }
