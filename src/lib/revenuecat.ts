@@ -321,3 +321,17 @@ export async function getCustomerInfo(): Promise<{ isPremium: boolean; productId
   const snapshot = await getEntitlementSnapshot();
   return { isPremium: snapshot.isPremium, productId: snapshot.productId };
 }
+
+/** Opens the iOS App Store subscriptions management page. Returns true if opened. */
+export async function openSubscriptionManagement(): Promise<boolean> {
+  if (!isNative()) return false;
+
+  try {
+    await App.openUrl({ url: 'https://apps.apple.com/account/subscriptions' });
+    return true;
+  } catch (err) {
+    console.warn('[RevenueCat] Could not open subscription management', err);
+    return false;
+  }
+}
+
