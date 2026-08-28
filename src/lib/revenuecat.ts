@@ -1,6 +1,7 @@
 import { Purchases, PurchasesPackage, PurchasesOffering, CustomerInfo, LOG_LEVEL, PACKAGE_TYPE } from '@revenuecat/purchases-capacitor';
 import { Capacitor } from '@capacitor/core';
-import { App } from '@capacitor/app';
+import { AppLauncher } from '@capacitor/app-launcher';
+
 
 
 
