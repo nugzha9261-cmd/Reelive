@@ -328,11 +328,14 @@ export async function openSubscriptionManagement(): Promise<boolean> {
   if (!isNative()) return false;
 
   try {
-    await App.openUrl({ url: 'https://apps.apple.com/account/subscriptions' });
-    return true;
+    const { completed } = await AppLauncher.openUrl({
+      url: 'https://apps.apple.com/account/subscriptions',
+    });
+    return completed;
   } catch (err) {
     console.warn('[RevenueCat] Could not open subscription management', err);
     return false;
   }
 }
+
 
