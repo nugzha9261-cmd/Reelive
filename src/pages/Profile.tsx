@@ -85,7 +85,8 @@ const Profile: React.FC = () => {
     return localStorage.getItem('weeklyReminder') !== 'false';
   });
   const { user, signOut } = useAuth();
-  const { isPremium, refresh: refreshPremium } = usePremium();
+  const { isPremium, lifetime, refresh: refreshPremium } = usePremium();
+
   const [restoring, setRestoring] = React.useState(false);
   const [deleteOpen, setDeleteOpen] = React.useState(false);
   const [deleting, setDeleting] = React.useState(false);
