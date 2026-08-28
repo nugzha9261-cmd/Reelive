@@ -344,8 +344,9 @@ const Profile: React.FC = () => {
             <AlertDialogDescription>
               This permanently deletes your account, all journeys, clips and reels. This cannot be
               undone. Any active subscription must be cancelled separately in your Apple ID
-              settings.
+              Subscriptions.
             </AlertDialogDescription>
+
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={deleting}>Cancel</AlertDialogCancel>
