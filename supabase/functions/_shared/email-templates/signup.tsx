@@ -96,3 +96,5 @@ const button = {
   msoPaddingAlt: '0px',
 }
 const footer = { fontSize: '12px', color: '#999999', margin: '30px 0 0' }
+const fallback = { fontSize: '12px', color: '#705848', lineHeight: '1.5', margin: '25px 0 0', wordBreak: 'break-all' as const }
+const fallbackLink = { color: '#E87C40', textDecoration: 'underline' }
