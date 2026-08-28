@@ -10,11 +10,14 @@ import {
   FileText,
   RotateCcw,
   Trash2,
-  Loader2
+  Loader2,
+  CreditCard
 } from 'lucide-react';
+
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
-import { restorePurchases, isNativePurchasesPlatform } from '@/lib/revenuecat';
+import { restorePurchases, isNativePurchasesPlatform, openSubscriptionManagement } from '@/lib/revenuecat';
+
 import {
   AlertDialog,
   AlertDialogAction,
@@ -82,7 +85,8 @@ const Profile: React.FC = () => {
     return localStorage.getItem('weeklyReminder') !== 'false';
   });
   const { user, signOut } = useAuth();
-  const { isPremium, refresh: refreshPremium } = usePremium();
+  const { isPremium, lifetime, refresh: refreshPremium } = usePremium();
+
   const [restoring, setRestoring] = React.useState(false);
   const [deleteOpen, setDeleteOpen] = React.useState(false);
   const [deleting, setDeleting] = React.useState(false);
@@ -133,7 +137,19 @@ const Profile: React.FC = () => {
     }
   };
 
+  const handleManageSubscription = async () => {
+    if (!isNativePurchasesPlatform()) {
+      toast.info('Open your Apple ID Subscriptions on your iPhone to manage or cancel.');
+      return;
+    }
+    const opened = await openSubscriptionManagement();
+    if (!opened) {
+      toast.error('Could not open subscription settings. Please go to iOS Settings > Apple ID > Subscriptions.');
+    }
+  };
+
   const handleDeleteAccount = async () => {
+
     setDeleting(true);
     try {
       const { error } = await supabase.functions.invoke('delete-account');
@@ -191,7 +207,20 @@ const Profile: React.FC = () => {
           </div>
         </button>
 
+        {/* Manage subscription for recurring premium users */}
+        {isPremium && !lifetime && (
+          <div className="bg-card rounded-2xl px-4 mb-8">
+            <SettingItem
+              icon={CreditCard}
+              label="Manage subscription"
+              description="Cancel or change your plan"
+              onClick={handleManageSubscription}
+            />
+          </div>
+        )}
+
         {/* Draft videos */}
+
         <DraftsSection />
 
         {/* Settings sections */}
@@ -315,8 +344,9 @@ const Profile: React.FC = () => {
             <AlertDialogDescription>
               This permanently deletes your account, all journeys, clips and reels. This cannot be
               undone. Any active subscription must be cancelled separately in your Apple ID
-              settings.
+              Subscriptions.
             </AlertDialogDescription>
+
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={deleting}>Cancel</AlertDialogCancel>

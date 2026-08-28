@@ -1,5 +1,9 @@
 import { Purchases, PurchasesPackage, PurchasesOffering, CustomerInfo, LOG_LEVEL, PACKAGE_TYPE } from '@revenuecat/purchases-capacitor';
 import { Capacitor } from '@capacitor/core';
+import { AppLauncher } from '@capacitor/app-launcher';
+
+
+
 
 const REVENUECAT_PUBLIC_KEY = import.meta.env.VITE_REVENUECAT_PUBLIC_KEY as string | undefined;
 
@@ -318,3 +322,20 @@ export async function getCustomerInfo(): Promise<{ isPremium: boolean; productId
   const snapshot = await getEntitlementSnapshot();
   return { isPremium: snapshot.isPremium, productId: snapshot.productId };
 }
+
+/** Opens the iOS App Store subscriptions management page. Returns true if opened. */
+export async function openSubscriptionManagement(): Promise<boolean> {
+  if (!isNative()) return false;
+
+  try {
+    const { completed } = await AppLauncher.openUrl({
+      url: 'https://apps.apple.com/account/subscriptions',
+    });
+    return completed;
+  } catch (err) {
+    console.warn('[RevenueCat] Could not open subscription management', err);
+    return false;
+  }
+}
+
+
