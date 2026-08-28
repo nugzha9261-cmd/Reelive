@@ -16,7 +16,8 @@ import {
 
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
-import { restorePurchases, isNativePurchasesPlatform } from '@/lib/revenuecat';
+import { restorePurchases, isNativePurchasesPlatform, openSubscriptionManagement } from '@/lib/revenuecat';
+
 import {
   AlertDialog,
   AlertDialogAction,
