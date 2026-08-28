@@ -207,7 +207,20 @@ const Profile: React.FC = () => {
           </div>
         </button>
 
+        {/* Manage subscription for recurring premium users */}
+        {isPremium && !lifetime && (
+          <div className="bg-card rounded-2xl px-4 mb-8">
+            <SettingItem
+              icon={CreditCard}
+              label="Manage subscription"
+              description="Cancel or change your plan"
+              onClick={handleManageSubscription}
+            />
+          </div>
+        )}
+
         {/* Draft videos */}
+
         <DraftsSection />
 
         {/* Settings sections */}
