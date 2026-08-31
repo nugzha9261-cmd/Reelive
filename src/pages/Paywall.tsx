@@ -354,7 +354,7 @@ const Paywall: React.FC = () => {
             </p>
             <p className="text-xs text-center text-muted-foreground">
               <Link to="/terms" className="underline text-primary">
-                Terms of Use (EULA)
+                Terms of Use
               </Link>
               <span className="mx-2">·</span>
               <Link to="/privacy" className="underline text-primary">
