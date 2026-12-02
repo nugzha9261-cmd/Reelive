@@ -41,6 +41,30 @@ Deno.serve(async (req) => {
       });
     }
 
+    // Server-side free tier check: free users get 1 saved compilation total
+    const { data: prof } = await supabase
+      .from("profiles")
+      .select("is_premium, lifetime_purchase, premium_expires_at")
+      .eq("id", user.id)
+      .maybeSingle();
+    const hasPremium = !!prof?.is_premium && (
+      prof.lifetime_purchase || !prof.premium_expires_at ||
+      new Date(prof.premium_expires_at) > new Date()
+    );
+    if (!hasPremium) {
+      const { count } = await supabase
+        .from("compilations")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", user.id)
+        .eq("is_draft", false);
+      if ((count ?? 0) >= 1) {
+        return new Response(JSON.stringify({
+          error: "Free plan allows 1 compilation. Upgrade to Premium for more.",
+          code: "FREE_LIMIT_REACHED",
+        }), { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+      }
+    }
+
     const {
       clipUrls,
       clipDayNumbers,
