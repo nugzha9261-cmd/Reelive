@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.1"
   }
   public: {
     Tables: {
@@ -31,6 +31,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           clip_count?: number
           clip_day_numbers?: number[] | null
@@ -89,6 +90,7 @@ export type Database = {
           user_id: string
           video_url: string
         }
+        ComputedFields: never
         Insert: {
           clip_count?: number
           clip_ids?: string[]
@@ -140,6 +142,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -172,6 +175,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -200,6 +204,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -231,6 +236,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           clip_count?: number
           created_at?: string
@@ -271,6 +277,7 @@ export type Database = {
           name: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           duration_seconds?: number
@@ -299,10 +306,11 @@ export type Database = {
           id: string
           occurred_at: string
           product_id: string | null
-          raw_event: Json
+          raw_event: NonNullable<Json>
           store: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           environment?: string | null
@@ -310,7 +318,7 @@ export type Database = {
           id?: string
           occurred_at?: string
           product_id?: string | null
-          raw_event: Json
+          raw_event: NonNullable<Json>
           store?: string | null
           user_id: string
         }
@@ -321,7 +329,7 @@ export type Database = {
           id?: string
           occurred_at?: string
           product_id?: string | null
-          raw_event?: Json
+          raw_event?: NonNullable<Json>
           store?: string | null
           user_id?: string
         }
@@ -341,6 +349,7 @@ export type Database = {
           revenuecat_customer_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active_product_id?: string | null
           avatar_url?: string | null
@@ -377,6 +386,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -409,6 +419,7 @@ export type Database = {
           video_url: string
           week_number: number
         }
+        ComputedFields: never
         Insert: {
           captured_at?: string
           created_at?: string
