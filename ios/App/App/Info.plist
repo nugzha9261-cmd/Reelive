@@ -32,7 +32,32 @@
 				<string>reelive</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fb1686815502825946</string>
+			</array>
+		</dict>
 	</array>
+	<key>FacebookAppID</key>
+	<string>1686815502825946</string>
+	<key>FacebookClientToken</key>
+	<string>04a463f49117240ad39bc175d8bf2420</string>
+	<key>FacebookDisplayName</key>
+	<string>REELIVE</string>
+	<key>FacebookAutoLogAppEventsEnabled</key>
+	<true/>
+	<key>FacebookAdvertiserIDCollectionEnabled</key>
+	<true/>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>fbapi</string>
+		<string>fb-messenger-share-api</string>
+		<string>fb</string>
+		<string>instagram</string>
+	</array>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>REELIVE uses this to measure which ads bring people to the app. We never share your videos.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>ITSAppUsesNonExemptEncryption</key>
