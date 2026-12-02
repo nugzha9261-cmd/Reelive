@@ -69,35 +69,14 @@ export function usePremium(): PremiumStatus {
     });
   }, [user]);
 
-  /** Persist the device entitlement to the profile so web/other devices agree. */
-  const cacheToProfile = useCallback(
-    async (snap: EntitlementSnapshot) => {
-      if (!user || !snap.isPremium) return;
-      const { error } = await supabase
-        .from('profiles')
-        .update({
-          is_premium: true,
-          lifetime_purchase: snap.lifetime,
-          premium_expires_at: snap.expiresAt,
-          active_product_id: snap.productId,
-          revenuecat_customer_id: snap.appUserId,
-          premium_updated_at: new Date().toISOString(),
-        })
-        .eq('id', user.id);
-      if (error) console.warn('[Premium] could not cache entitlement to profile', error.message);
-    },
-    [user],
-  );
-
   const loadStore = useCallback(
     async (force = false) => {
       if (!isNativePurchasesPlatform()) return;
       const snap = await getEntitlementSnapshot(force);
       if (cancelled.current) return;
       setStoreState(snap);
-      if (snap.isPremium) await cacheToProfile(snap);
     },
-    [cacheToProfile],
+    [],
   );
 
   const refresh = useCallback(async () => {
@@ -139,7 +118,6 @@ export function usePremium(): PremiumStatus {
     addEntitlementListener((snap) => {
       if (cancelled.current) return;
       setStoreState(snap);
-      if (snap.isPremium) void cacheToProfile(snap);
     }).then((off) => {
       if (cancelled.current) off();
       else removeListener = off;
@@ -150,7 +128,7 @@ export function usePremium(): PremiumStatus {
       removeListener?.();
       supabase.removeChannel(channel);
     };
-  }, [user, loadDb, loadStore, cacheToProfile]);
+  }, [user, loadDb, loadStore]);
 
   const isPremium = dbState.isPremium || !!storeState?.isPremium;
 
