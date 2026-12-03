@@ -83,6 +83,42 @@ Deno.serve(async (req) => {
       });
     }
 
+    // Only allow clips the caller owns and soundtracks from the music library
+    if (clipUrls.length > 500 || !clipUrls.every((u: unknown) => typeof u === "string")) {
+      return new Response(JSON.stringify({ error: "Invalid clips" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const uniqueUrls = [...new Set(clipUrls as string[])];
+    const { data: ownedClips, error: ownedErr } = await supabase
+      .from("video_clips")
+      .select("video_url")
+      .eq("user_id", user.id)
+      .in("video_url", uniqueUrls);
+    const ownedSet = new Set((ownedClips ?? []).map((c: { video_url: string }) => c.video_url));
+    if (ownedErr || uniqueUrls.some((u) => !ownedSet.has(u))) {
+      return new Response(JSON.stringify({ error: "Invalid clips" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    if (soundtrackUrl) {
+      const { data: track } = await supabase
+        .from("music_tracks")
+        .select("id")
+        .eq("file_url", String(soundtrackUrl))
+        .or(`user_id.is.null,user_id.eq.${user.id}`)
+        .limit(1)
+        .maybeSingle();
+      if (!track) {
+        return new Response(JSON.stringify({ error: "Invalid soundtrack" }), {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+    }
+
     // Build Shotstack timeline
     const CLIP_DURATION = 2;
     const OUTPUT_SIZE = { width: 720, height: 1280 };

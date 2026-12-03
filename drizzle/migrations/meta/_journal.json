@@ -15,6 +15,13 @@
       "when": 1796191161008,
       "tag": "0001_enforce_free_tier_limits",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796318009636,
+      "tag": "0002_lock_compilation_job_updates",
+      "breakpoints": true
     }
   ]
 }
