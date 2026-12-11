@@ -219,7 +219,7 @@ const Paywall: React.FC = () => {
 
           <p className="text-muted-foreground">Unlock the full REELIVE experience</p>
           <p className="mt-3 inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-semibold">
-            Launch offer: {LAUNCH_DISCOUNT_PERCENT}% off every plan
+            New Year Sale: {LAUNCH_DISCOUNT_PERCENT}% off · Ends soon
           </p>
         </div>
 

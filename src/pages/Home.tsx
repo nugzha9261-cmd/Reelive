@@ -57,7 +57,7 @@ const Home: React.FC = () => {
               <p className="text-sm text-primary-foreground/80">Unlimited journeys & compilations</p>
             </div>
             <span className="text-xs font-semibold text-primary-foreground bg-primary-foreground/20 px-3 py-1 rounded-full">
-              Upgrade
+              New Year Sale
             </span>
           </button>
         )}
