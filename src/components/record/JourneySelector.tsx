@@ -60,12 +60,14 @@ export const JourneySelector: React.FC<JourneySelectorProps> = ({
                     journey.type === 'child' && 'bg-primary/20',
                     journey.type === 'weightloss' && 'bg-destructive/20',
                     journey.type === 'pregnancy' && 'bg-secondary/20',
-                    journey.type === 'custom' && 'bg-accent/20'
+                    journey.type === 'custom' && 'bg-accent/20',
+                    journey.type === 'challenge60' && 'bg-primary/20'
                   )}>
                     {journey.type === 'child' && '👶'}
                     {journey.type === 'weightloss' && '💪'}
                     {journey.type === 'pregnancy' && '🤰'}
                     {journey.type === 'custom' && '🎯'}
+                    {journey.type === 'challenge60' && '🔥'}
                   </div>
                   
                   <div className="flex-1 text-left">

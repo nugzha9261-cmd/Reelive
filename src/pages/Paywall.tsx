@@ -14,6 +14,7 @@ import {
   PlanPackage,
   PlanType,
 } from '@/lib/revenuecat';
+import { LAUNCH_DISCOUNT_PERCENT, formatOriginalPrice } from '@/lib/pricing';
 
 const FEATURES = [
   { icon: InfinityIcon, label: 'Unlimited journeys', desc: 'Track every chapter of your life' },
@@ -217,6 +218,9 @@ const Paywall: React.FC = () => {
           <h1 className="text-3xl font-bold text-foreground mb-2">Go Premium</h1>
 
           <p className="text-muted-foreground">Unlock the full REELIVE experience</p>
+          <p className="mt-3 inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-semibold">
+            Launch offer: {LAUNCH_DISCOUNT_PERCENT}% off every plan
+          </p>
         </div>
 
         {/* Features */}
@@ -265,6 +269,10 @@ const Paywall: React.FC = () => {
               if (isNative && !found) return null;
 
               const price = found?.package.product.priceString ?? null;
+              const wasPrice = formatOriginalPrice(
+                found?.package.product.price,
+                found?.package.product.currencyCode,
+              );
               const period =
                 formatPeriod(found?.package.product.subscriptionPeriod) ??
                 (plan.recurring ? null : 'one-time');
@@ -299,6 +307,14 @@ const Paywall: React.FC = () => {
                   <div className="text-right flex-shrink-0 pl-3">
                     {price ? (
                       <>
+                        {wasPrice && (
+                          <p className="text-xs text-muted-foreground">
+                            <span className="line-through">{wasPrice}</span>
+                            <span className="ml-1.5 font-semibold text-primary">
+                              {LAUNCH_DISCOUNT_PERCENT}% off
+                            </span>
+                          </p>
+                        )}
                         <p className="text-xl font-bold text-foreground">{price}</p>
                         {period && <p className="text-xs text-muted-foreground">{period}</p>}
                       </>

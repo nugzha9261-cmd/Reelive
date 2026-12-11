@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Baby, Dumbbell, Heart, Plane, Target } from 'lucide-react';
+import { Baby, Dumbbell, Heart, Plane, Target, Flame } from 'lucide-react';
 import { ArrowLeft, Camera, Star, Play, PlayCircle, Sparkles, Trash2 } from 'lucide-react';
 import { JourneyPhotoUpload } from '@/components/journey/JourneyPhotoUpload';
 import { JourneyType } from '@/types/journey';
@@ -28,7 +28,7 @@ import { toast } from 'sonner';
 import { VideoClip } from '@/types/journey';
 
 const journeyIcons: Record<JourneyType, React.ElementType> = {
-  child: Baby, weightloss: Dumbbell, pregnancy: Heart, travel: Plane, custom: Target,
+  child: Baby, weightloss: Dumbbell, pregnancy: Heart, travel: Plane, custom: Target, challenge60: Flame,
 };
 
 type TabType = 'timeline' | 'weekly' | 'monthly';

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Baby, Dumbbell, Heart, Target, Plane, Camera, ChevronRight } from 'lucide-react';
+import { Baby, Dumbbell, Heart, Target, Plane, Flame, Camera, ChevronRight } from 'lucide-react';
 import { Journey, JourneyType } from '@/types/journey';
 import { cn } from '@/lib/utils';
 import { format, formatDistanceToNow, parseISO } from 'date-fns';
@@ -11,6 +11,7 @@ const journeyIcons: Record<JourneyType, React.ElementType> = {
   pregnancy: Heart,
   travel: Plane,
   custom: Target,
+  challenge60: Flame,
 };
 
 const journeyColors: Record<JourneyType, string> = {
@@ -19,6 +20,7 @@ const journeyColors: Record<JourneyType, string> = {
   pregnancy: 'bg-destructive/10 text-destructive',
   travel: 'bg-chart-3/10 text-chart-3',
   custom: 'bg-secondary/10 text-secondary',
+  challenge60: 'bg-primary/10 text-primary',
 };
 
 interface JourneyCardProps {

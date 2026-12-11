@@ -63,7 +63,8 @@ export const JourneyPickerSheet: React.FC<JourneyPickerSheetProps> = ({
                     journey.type === 'weightloss' && 'bg-destructive/20',
                     journey.type === 'pregnancy' && 'bg-secondary/20',
                     journey.type === 'travel' && 'bg-chart-3/20',
-                    journey.type === 'custom' && 'bg-accent/20'
+                    journey.type === 'custom' && 'bg-accent/20',
+                    journey.type === 'challenge60' && 'bg-primary/20'
                   )}
                 >
                   {journey.photo ? (
@@ -75,6 +76,7 @@ export const JourneyPickerSheet: React.FC<JourneyPickerSheetProps> = ({
                       {journey.type === 'pregnancy' && '🤰'}
                       {journey.type === 'travel' && '✈️'}
                       {journey.type === 'custom' && '🎯'}
+                      {journey.type === 'challenge60' && '🔥'}
                     </>
                   )}
                 </div>

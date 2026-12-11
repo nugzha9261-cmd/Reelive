@@ -1,4 +1,4 @@
-export type JourneyType = 'child' | 'weightloss' | 'pregnancy' | 'travel' | 'custom';
+export type JourneyType = 'child' | 'weightloss' | 'pregnancy' | 'travel' | 'custom' | 'challenge60';
 
 export interface Journey {
   id: string;

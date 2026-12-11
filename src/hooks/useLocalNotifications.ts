@@ -2,6 +2,7 @@ import { useEffect, useCallback } from 'react';
 import { LocalNotifications, ScheduleOptions } from '@capacitor/local-notifications';
 import { supabase } from '@/integrations/supabase/client';
 import { Capacitor } from '@capacitor/core';
+import { CHALLENGE_TYPE, buildChallengeReminders } from '@/lib/challenge-reminders';
 
 // Notification IDs (stable so re-scheduling replaces old ones)
 const DAILY_BASE_ID = 1000; // 1000+ for daily per-journey
@@ -9,6 +10,7 @@ const WEEKLY_NOTIFICATION_ID = 900;
 const MONTHLY_NOTIFICATION_BASE_ID = 2000;
 const MILESTONE_BASE_ID = 3000; // 3000+ clip-count milestones (5/10/25)
 const INACTIVITY_BASE_ID = 4000; // 4000+ inactivity re-engagement nudges
+const CHALLENGE_BASE_ID = 5000; // 5000+ 60-day challenge meal/workout/full body reminders
 
 // Clip-count milestones that trigger "ready for a reel!" prompts
 const CLIP_MILESTONES = [5, 10, 25];
@@ -57,11 +59,11 @@ export const useLocalNotifications = (userId: string | undefined) => {
     const notifications: ScheduleOptions['notifications'] = [];
 
     // Fetch journeys for personalized notifications
-    let journeys: { id: string; name: string; clip_count: number; last_capture_date: string | null }[] = [];
+    let journeys: { id: string; name: string; type: string; created_at: string; clip_count: number; last_capture_date: string | null }[] = [];
     try {
       const { data } = await supabase
         .from('journeys')
-        .select('id, name, clip_count, last_capture_date')
+        .select('id, name, type, created_at, clip_count, last_capture_date')
         .eq('user_id', userId);
       if (data) journeys = data;
     } catch (err) {
@@ -72,6 +74,8 @@ export const useLocalNotifications = (userId: string | undefined) => {
     if (dailyEnabled) {
       if (journeys.length > 0) {
         journeys.forEach((journey, index) => {
+          // Challenge journeys get their own meal/workout/full body reminders below.
+          if (journey.type === CHALLENGE_TYPE) return;
           const msg = DAILY_MESSAGES[index % DAILY_MESSAGES.length];
           notifications.push({
             id: DAILY_BASE_ID + index,
@@ -100,6 +104,42 @@ export const useLocalNotifications = (userId: string | undefined) => {
           smallIcon: 'ic_stat_icon_config_sample',
           iconColor: '#7C3AED',
         });
+      }
+    }
+
+    // --- 60-Day Lifestyle Challenge: meal, workout and full body reminders ---
+    // One-time notifications for the next few days, rebuilt on every app open and
+    // after each saved clip, so anything already recorded today is not nagged about.
+    if (dailyEnabled) {
+      const challenges = journeys.filter((j) => j.type === CHALLENGE_TYPE);
+      for (const [challengeIndex, journey] of challenges.entries()) {
+        const startOfToday = new Date();
+        startOfToday.setHours(0, 0, 0, 0);
+        let recordedToday = 0;
+        try {
+          const { count } = await supabase
+            .from('video_clips')
+            .select('id', { count: 'exact', head: true })
+            .eq('journey_id', journey.id)
+            .gte('captured_at', startOfToday.toISOString());
+          recordedToday = count ?? 0;
+        } catch (err) {
+          console.error('Failed to count today\'s challenge clips:', err);
+        }
+
+        buildChallengeReminders(new Date(journey.created_at), new Date(), recordedToday).forEach(
+          (reminder, i) => {
+            notifications.push({
+              id: CHALLENGE_BASE_ID + challengeIndex * 100 + i,
+              title: reminder.slot.title,
+              body: reminder.slot.body(reminder.day),
+              schedule: { at: reminder.at, allowWhileIdle: true },
+              sound: undefined,
+              smallIcon: 'ic_stat_icon_config_sample',
+              iconColor: '#7C3AED',
+            });
+          },
+        );
       }
     }
 
@@ -199,8 +239,13 @@ export const useLocalNotifications = (userId: string | undefined) => {
         scheduleAll();
       }
     };
+    const handleClipSaved = () => scheduleAll();
     window.addEventListener('storage', handleStorage);
-    return () => window.removeEventListener('storage', handleStorage);
+    window.addEventListener('reelive:clip-saved', handleClipSaved);
+    return () => {
+      window.removeEventListener('storage', handleStorage);
+      window.removeEventListener('reelive:clip-saved', handleClipSaved);
+    };
   }, [scheduleAll]);
 
   return { scheduleAll, requestPermission };

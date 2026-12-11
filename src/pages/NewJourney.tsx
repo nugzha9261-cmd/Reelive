@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Baby, Dumbbell, Heart, Plane, Target } from 'lucide-react';
+import { ArrowLeft, Baby, Dumbbell, Heart, Plane, Target, Flame } from 'lucide-react';
 import { toast } from 'sonner';
 import { MobileLayout } from '@/components/layout/MobileLayout';
 import { IOSButton } from '@/components/ui/ios-button';
@@ -13,7 +13,17 @@ import { JourneyType } from '@/types/journey';
 import { cn } from '@/lib/utils';
 import { JourneyPhotoUpload } from '@/components/journey/JourneyPhotoUpload';
 
+const CHALLENGE_NAME = '60-Day Lifestyle Challenge';
+
 const journeyTypes = [
+  {
+    type: 'challenge60' as JourneyType,
+    icon: Flame,
+    label: '60-Day Challenge',
+    description: 'Eat well, work out, film it daily',
+    color: 'bg-primary/10 text-primary border-primary/20',
+    activeColor: 'bg-primary text-primary-foreground border-primary',
+  },
   { 
     type: 'child' as JourneyType, 
     icon: Baby, 
@@ -125,7 +135,11 @@ const NewJourney: React.FC = () => {
             return (
               <button
                 key={jt.type}
-                onClick={() => setSelectedType(jt.type)}
+                onClick={() => {
+                  setSelectedType(jt.type);
+                  if (jt.type === 'challenge60' && !name.trim()) setName(CHALLENGE_NAME);
+                  else if (jt.type !== 'challenge60' && name === CHALLENGE_NAME) setName('');
+                }}
                 className={cn(
                   'p-4 rounded-2xl border-2 text-left transition-all',
                   isActive ? jt.activeColor : jt.color
@@ -180,11 +194,27 @@ const NewJourney: React.FC = () => {
                   ? 'My pregnancy journey'
                   : selectedType === 'travel'
                   ? 'My travel adventure'
+                  : selectedType === 'challenge60'
+                  ? CHALLENGE_NAME
                   : 'My journey'
               }
               className="h-12 rounded-xl"
             />
           </div>
+
+          {selectedType === 'challenge60' && (
+            <div className="p-4 rounded-xl bg-primary/10 border border-primary/20 space-y-2">
+              <p className="text-sm font-semibold text-foreground">Three short clips a day, for 60 days</p>
+              <ul className="text-sm text-foreground/80 space-y-1">
+                <li>🥗 Your healthy meal</li>
+                <li>🏋️ Your workout</li>
+                <li>🎥 A full body video after your workout</li>
+              </ul>
+              <p className="text-xs text-muted-foreground">
+                We'll remind you during the day about anything you haven't recorded yet.
+              </p>
+            </div>
+          )}
 
           {selectedType === 'child' && (
             <div>
@@ -200,7 +230,7 @@ const NewJourney: React.FC = () => {
             </div>
           )}
 
-          {(selectedType === 'custom' || selectedType === 'weightloss' || selectedType === 'travel') && (
+          {(selectedType === 'custom' || selectedType === 'weightloss' || selectedType === 'travel' || selectedType === 'challenge60') && (
             <div>
               <label className="text-sm font-semibold text-muted-foreground mb-2 block">
                 Description (optional)

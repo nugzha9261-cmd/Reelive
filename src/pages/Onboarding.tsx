@@ -21,39 +21,34 @@ type Slide = {
 const slides: Slide[] = [
   {
     icon: Sparkles,
-    headline: 'Most People Forget 90% of Their Year.',
-    subheadline: "The best moments aren't planned.\nThey're lived.",
-    body: [
-      'Capture 4 seconds a day.',
-      'At the end of the month, relive everything in one beautiful reel.',
-    ],
-    cta: 'Start Before This Month Ends',
-    footnote: 'Your future self will thank you.',
-  },
-  {
-    icon: Film,
-    headline: 'Turn Everyday Moments Into Timeless Films',
-    subheadline: 'Your life deserves more than disappearing stories.',
-    body: [
-      'Record 4 seconds daily.',
-      'We craft your monthly memory movie — with music, emotion, and magic.',
-    ],
-    cta: 'Unlock My Memory Film',
-    footnote: 'Private. Secure. Yours forever.',
+    headline: '60 Days to Transform Your Mind & Body',
+    subheadline: 'Clean nutrition. Daily movement.\nDocumented second by second.',
+    body: [],
+    emotional: ["You don't just feel the change.", 'You see it.'],
+    cta: 'Accept the Challenge',
+    footnote: 'The 60-Day Lifestyle Challenge',
   },
   {
     icon: Camera,
-    headline: "Your Life Is Happening. Don't Let It Disappear.",
-    subheadline: 'Record just 4 seconds a day.\nWe turn it into a beautiful monthly memory film — automatically.',
-    body: [],
-    emotional: [
-      'One day your baby will grow up.',
-      'That trip will become a memory.',
-      'That moment will never come back.',
-      'But this time… you kept it.',
+    headline: 'Your Daily Proof in 4 Seconds',
+    subheadline: 'No editing. No filter. No friction.',
+    body: [
+      '🥗 Eat clean and film your meal',
+      '🏋️ Move daily and film your workout',
+      '🎥 Film your full body after the workout',
     ],
-    cta: 'Start My Memory Journey',
-    footnote: '',
+    cta: 'Next',
+    footnote: "We'll remind you if you forget one.",
+  },
+  {
+    icon: Film,
+    headline: 'Day 1 vs Day 60: Watch Your Evolution',
+    subheadline:
+      'After 60 days, REELIVE turns your clips into one transformation film, set to music.',
+    body: [],
+    emotional: ['60 days will pass anyway.', 'Who will you be at the end of them?'],
+    cta: 'Start Day 1',
+    footnote: 'Private. Secure. Yours forever.',
   },
 ];
 

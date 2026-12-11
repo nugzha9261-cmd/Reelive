@@ -680,6 +680,8 @@ export const useVideoRecording = ({
         }
 
         console.log('[saveRecording] Video saved successfully!');
+        // Lets the reminder scheduler drop today's reminders for clips already recorded.
+        window.dispatchEvent(new Event('reelive:clip-saved'));
         return { success: true };
       } catch (err) {
         console.error(`[saveRecording] Attempt ${attempt} exception:`, err);

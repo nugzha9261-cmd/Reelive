@@ -71,6 +71,7 @@ export const CompileFilters: React.FC<CompileFiltersProps> = ({
                       {journey.type === 'pregnancy' && '🤰'}
                       {journey.type === 'travel' && '✈️'}
                       {journey.type === 'custom' && '🎯'}
+                      {journey.type === 'challenge60' && '🔥'}
                     </>
                   )}
                 </div>
