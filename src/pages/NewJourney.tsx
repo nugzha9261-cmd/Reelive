@@ -102,7 +102,7 @@ const NewJourney: React.FC = () => {
     });
 
     if (result) {
-      navigate('/home');
+      navigate(selectedType === 'challenge60' ? `/journey/${result.id}?kickoff=1` : '/home');
     }
     setIsSubmitting(false);
   };

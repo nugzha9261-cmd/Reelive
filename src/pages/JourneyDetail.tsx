@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
+import { ChallengeHub } from '@/components/journey/ChallengeHub';
 import { Baby, Dumbbell, Heart, Plane, Target, Flame } from 'lucide-react';
 import { ArrowLeft, Camera, Star, Play, PlayCircle, Sparkles, Trash2 } from 'lucide-react';
 import { JourneyPhotoUpload } from '@/components/journey/JourneyPhotoUpload';
@@ -36,6 +37,14 @@ type TabType = 'timeline' | 'weekly' | 'monthly';
 const JourneyDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const kickoffOpen = searchParams.get('kickoff') === '1';
+  const setKickoffOpen = (open: boolean) => setSearchParams(previous => {
+    const next = new URLSearchParams(previous);
+    if (open) next.set('kickoff', '1');
+    else next.delete('kickoff');
+    return next;
+  }, { replace: true });
   const { journeys, updateJourney, deleteJourney } = useJourneys();
   const { clips, loading: clipsLoading, toggleHighlight, toggleBestOf, deleteClip, refetch } = useJourneyClips(id || '');
   const [activeTab, setActiveTab] = useState<TabType>('timeline');
@@ -214,6 +223,12 @@ const JourneyDetail: React.FC = () => {
 
         {/* Content */}
         <div className="px-5 py-6 pb-32">
+          {journey.type === 'challenge60' && !clipsLoading && (
+            <ChallengeHub journey={journey} clips={clips} kickoffOpen={kickoffOpen}
+              onKickoffChange={setKickoffOpen}
+              onRecord={() => navigate(`/record?journey=${id}`)}
+              onCompile={() => navigate(`/compile?journey=${id}`)} />
+          )}
           {activeTab === 'timeline' && (
             <div className="space-y-6">
               {clipsLoading ? (
@@ -221,6 +236,7 @@ const JourneyDetail: React.FC = () => {
                   <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
                 </div>
               ) : clips.length === 0 ? (
+                journey.type === 'challenge60' ? null :
                 <div className="text-center py-12">
                   <p className="text-muted-foreground mb-4">No clips yet</p>
                   <IOSButton variant="primary" onClick={() => navigate(`/record?journey=${id}`)}>
