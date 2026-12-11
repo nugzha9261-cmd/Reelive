@@ -22,9 +22,9 @@ const slides: Slide[] = [
   {
     icon: Sparkles,
     headline: '60 Days to Transform Your Mind & Body',
-    subheadline: 'Clean nutrition. Daily movement.\nDocumented second by second.',
+    subheadline: 'Clean nutrition. Daily movement.\nDocumented second by second. \n\n',
     body: [],
-    emotional: ["You don't just feel the change.", 'You see it.'],
+    emotional: ['After 60 Days you won’t \nrecognize yourself  ', '\n'],
     cta: 'Accept the Challenge',
     footnote: 'The 60-Day Lifestyle Challenge',
   },
