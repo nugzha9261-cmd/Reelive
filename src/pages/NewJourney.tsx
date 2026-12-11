@@ -209,6 +209,7 @@ const NewJourney: React.FC = () => {
                 <li>🥗 Your healthy meal</li>
                 <li>🏋️ Your workout</li>
                 <li>🎥 A full body video after your workout</li>
+                <li>💛 Record cheat days and rest days too—they're part of your journey</li>
               </ul>
               <p className="text-xs text-muted-foreground">
                 We'll remind you during the day about anything you haven't recorded yet.

@@ -37,6 +37,7 @@ export function ChallengeHub({ journey, clips, kickoffOpen, onKickoffChange, onR
           <div className="h-full rounded-full bg-primary transition-all motion-reduce:transition-none" style={{ width: `${progress.percent}%` }} />
         </div>
         <p className="font-[Caveat,cursive] text-2xl leading-tight">Keep going in silence. Let your results make the noise.</p>
+        <p className="text-sm text-muted-foreground">Don't forget to record cheat days and rest days—they're part of your journey too.</p>
         <button onClick={() => onKickoffChange(true)} className="flex items-center gap-2 text-xs font-medium text-primary"><LockKeyhole className="w-3 h-3" />Your secret mission</button>
       </div>
       {progress.ended ? <div className="rounded-2xl border border-border bg-card p-5 space-y-3">
@@ -69,6 +70,7 @@ export function ChallengeHub({ journey, clips, kickoffOpen, onKickoffChange, onR
           {missions.map(({ label, icon: Icon }) => <div key={label} className="flex items-center gap-3 text-sm"><Icon className="w-4 h-4 text-primary" />{label}<Camera className="w-4 h-4 ml-auto text-muted-foreground" /></div>)}
         </div>
         <p className="text-xs text-muted-foreground">No perfect start needed. Just a few seconds of proof.</p>
+        <p className="text-sm text-muted-foreground">Don't forget to record cheat days and rest days—they're part of your journey too.</p>
         <IOSButton fullWidth className="whitespace-normal text-sm" onClick={() => { onKickoffChange(false); onRecord(); }}>{progress.day === 1 ? 'Record Day 1 Clip Now' : `Record Day ${progress.day} Clip`}</IOSButton>
         <IOSButton fullWidth variant="ghost" onClick={() => onKickoffChange(false)}>I'm ready</IOSButton>
       </DialogContent>

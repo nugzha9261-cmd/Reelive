@@ -36,6 +36,7 @@ const slides: Slide[] = [
       '🥗 Eat clean and film your meal',
       '🏋️ Move daily and film your workout',
       '🎥 Film your full body after the workout',
+      '💛 Record cheat days and rest days too—they’re part of your journey',
     ],
     cta: 'Next',
     footnote: "We'll remind you if you forget one.",
